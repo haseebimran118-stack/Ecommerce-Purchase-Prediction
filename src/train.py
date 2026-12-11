@@ -9,7 +9,10 @@ from sklearn.svm import SVC
 
 from sklearn.metrics import classification_report, roc_auc_score
 
-from preprocessing import load_data, create_preprocessor
+try:
+    from .preprocessing import load_data, create_preprocessor
+except ImportError:
+    from preprocessing import load_data, create_preprocessor
 
 
 # 1. Load dataset

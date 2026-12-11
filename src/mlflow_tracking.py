@@ -12,7 +12,10 @@ from sklearn.metrics import (
     roc_auc_score
 )
 
-from preprocessing import load_data
+try:
+    from .preprocessing import load_data
+except ImportError:
+    from preprocessing import load_data
 
 
 # 1. Load dataset

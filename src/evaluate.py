@@ -3,6 +3,7 @@ import pandas as pd
 import joblib
 import matplotlib.pyplot as plt
 import seaborn as sns
+from pathlib import Path
 
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
@@ -12,8 +13,13 @@ from sklearn.metrics import (
     roc_curve
 )
 
-from preprocessing import load_data
+try:
+    from .preprocessing import load_data
+except ImportError:
+    from preprocessing import load_data
 
+
+Path("outputs/visualizations").mkdir(parents=True, exist_ok=True)
 
 # 1. Load dataset
 X, y = load_data("dataset/online_shoppers_intention.csv")
