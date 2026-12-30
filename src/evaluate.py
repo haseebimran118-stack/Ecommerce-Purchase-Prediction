@@ -4,6 +4,7 @@ import joblib
 import matplotlib.pyplot as plt
 import seaborn as sns
 from pathlib import Path
+import json
 
 from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
@@ -95,3 +96,24 @@ plt.show()
 
 
 print("Evaluation completed successfully!")
+
+# Save held-out test results
+report = classification_report(
+    y_test,
+    y_pred,
+    output_dict=True
+)
+
+results = {
+    "classification_report": report,
+    "roc_auc_score": float(
+        roc_auc_score(y_test, y_prob)
+    )
+}
+
+Path("outputs").mkdir(parents=True, exist_ok=True)
+
+with open("outputs/test_results.json", "w") as f:
+    json.dump(results, f, indent=4)
+
+print("Test results saved successfully!")
