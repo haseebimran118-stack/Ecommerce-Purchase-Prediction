@@ -336,7 +336,7 @@ else:
         with c4: metric_card("F1 score", format_pct(m["f1"]))
         with c5: metric_card("ROC-AUC", f"{m['auc']:.3f}")
         st.write("")
-        cm = pd.crosstab(pd.Series(m["actual"], name="Actual"), pd.Series(m["predicted"], name="Predicted"))
+        cm = pd.crosstab(pd.Series(m["actual"].to_numpy(), name="Actual"), pd.Series(m["predicted"], name="Predicted"))
         cm = cm.reindex(index=[0,1], columns=[0,1], fill_value=0)
         left,right = st.columns(2)
         with left:
